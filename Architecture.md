@@ -23,6 +23,25 @@ flowchart LR
 | Logger | `app/services/interaction_logger.py` | Verification then database write ([[Data and Logging]]) |
 | Warm-up | `app/services/warmup.py` | Startup model preload |
 
+## Original design concept
+
+The project began from this earlier design sketch. It is kept for context and **does not match the current implementation**.
+
+![Original NutriPepper RAG design: input filtering, query embedding, ChromaDB retrieval, prompt contextualisation, LLM, claim verification, response reconstruction, output filtering](https://raw.githubusercontent.com/PantheraNestah/nutripepper-rag/main/docs/images/rag-architecture-original-design.jpg)
+
+What changed since the sketch:
+
+| In the sketch | In the current code |
+|---|---|
+| Input filtering | No filtering stage. The query is trimmed and lower-cased, and a small-talk shortcut skips retrieval ([[API Reference]]) |
+| Semantic search plus a metadata-filtered result | Semantic search and BM25 keyword search, fused with Reciprocal Rank Fusion, then a cross-encoder re-ranker. No metadata filtering ([[Retrieval Pipeline]]) |
+| OpenAI gpt-3.5-turbo / gpt-4-turbo | Tiered, configurable models from Anthropic, DeepSeek or OpenAI ([[LLM Layer]]) |
+| Claim verification gates the answer | Verification runs **after** the response is sent, in the background, and only logs a score ([[Grounding Verification]]) |
+| Response reconstruction (keep only verified claims, add citations) | Not implemented. The model cites sources itself and the answer is returned as generated |
+| Output filtering | Not implemented ([[Known Issues and Limitations]]) |
+
+What stayed: MPNet embeddings (`all-mpnet-base-v2`), ChromaDB as the vector store, and retrieved context placed in the prompt together with a system prompt.
+
 ## Startup
 
 The FastAPI lifespan hook does two things before the server accepts requests:

@@ -1,5 +1,8 @@
 # NutriPepper RAG Backend
 
+<img src="https://raw.githubusercontent.com/PantheraNestah/nutripepper-rag/main/docs/images/nutripepper-cover.webp" alt="The Pepper humanoid robot, the platform NutriPepper is built for" width="420"><br>
+<sub>Photo by <a href="https://unsplash.com/@agk42?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alex Knight</a> on <a href="https://unsplash.com/photos/white-robot-near-brown-wall-2EJCSULRwC8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></sub>
+
 NutriPepper is the backend of a nutrition-education robot called **Pepper**. It answers nutrition questions and generates lessons using only a small knowledge base of public Kenyan, WHO and FAO guidance documents, and it cites the passages it used.
 
 > **Educational tool, not medical advice.** Alpha software (`v0.1.0-alpha`). Read [[Known Issues and Limitations]] before relying on it.

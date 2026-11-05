@@ -36,7 +36,9 @@
 │   └── scripts/                   ingest, embed, build the vector store
 ├── evaluation/                    test set, harness scripts, results/
 ├── tests/                         pytest suite (47 tests)
-├── docs/rag_evaluation_report.md  historical evaluation report
+├── docs/
+│   ├── rag_evaluation_report.md   historical evaluation report
+│   └── images/                    cover photo and original design sketch
 ├── .env.example                   all environment variables, no values
 ├── requirements.txt
 ├── run.sh                         dev server (binds 0.0.0.0, --reload)
